@@ -1,0 +1,46 @@
+# YBS Forum — Apache (aaPanel dahil). Site kök dizini = bu klasör (public/).
+# GÜVENLİK: app/, db/, storage/, tools/, deploy/, plugins/, config.php site kökünün DIŞINDA kalmalıdır (rehber: deploy/GUVENLIK.md).
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# DIŞ ENTEGRASYON API'si (docs/API.md): «Authorization: Bearer …» başlığı Apache'de (CGI/FastCGI) varsayılan olarak PHP'ye geçmez; bu satır geçirir (zararsız)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+# gerçek dosya/klasör (assets/…) doğrudan sunulur; geri kalan her şey index.php'ye gider
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+</IfModule>
+
+# gizli dosyalar, yedekler ve kaynak dosyalar asla sunulmaz
+<FilesMatch "(^\.|~$|\.(sql|log|bak|old|inc|ini|sh|md|yml|yaml|lock|dist|orig|swp|conf|tpl|twig)$)">
+    Require all denied
+</FilesMatch>
+
+# index.php dışındaki HİÇBİR PHP dosyası web'den çalıştırılamaz (yükleme/yedek/deneme dosyası bırakılsa bile)
+<FilesMatch "^(?!index\.php$).*\.(?:php[0-9]?|phtml|phar|pht|phps)$">
+    Require all denied
+</FilesMatch>
+
+# statik dosyalar: tarayıcı içerik türünü koklamasın
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|png|jpe?g|gif|webp|svg|woff2?|ico|txt|json)$">
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>
+
+# statik dosya önbelleği (adres sonundaki ?v= sürüm numarası değişince yenilenir)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/png  "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType text/css   "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType font/woff2 "access plus 180 days"
+</IfModule>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>

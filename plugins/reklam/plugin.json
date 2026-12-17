@@ -1,0 +1,8 @@
+{
+  "slug": "reklam",
+  "name": "Reklam Yönetimi",
+  "version": "1.0.0",
+  "author": "YBS Yazılım",
+  "description": "Forumun her bölgesine reklam yerleştirir: afiş ve HTML/JS kodu, konum, tarih aralığı, forum hedefleme, üye grubu hariç tutma, gösterim/tıklama istatistiği, ads.txt ve harici reklam ağları için güvenlik izinleri.",
+  "requires": "1.0"
+}

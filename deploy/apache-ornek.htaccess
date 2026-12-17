@@ -1,0 +1,28 @@
+# YBS Forum — PROJE KÖKÜNE konan .htaccess (yalnızca site kök dizinini DEĞİŞTİREMEDİĞİNİZ barındırmalar için: cPanel "public_html" vb.).
+#
+# Doğru kurulum: site kök dizini = <proje>/public. Kök dizini değiştirebiliyorsanız bu dosyayı KULLANMAYIN (aaPanel, Plesk, VPS: kök dizini public/ yapın).
+# Kök değiştirilemiyorsa: projeyi public_html'in bir ÜST klasörüne (ör. /home/kullanici/ybs-forum) yükleyip public/ içeriğini public_html'e koymak EN GÜVENLİ yöntemdir
+# (index.php içindeki  $app = dirname(__DIR__) . '/app'  yolunu ve config.php/storage konumunu buna göre ayarlayın).
+# Bu dosya ikinci seçenektir: tüm proje public_html içinde kalır ve istekler public/ klasörüne yönlendirilir.
+#
+# KULLANMADAN ÖNCE: bir deneme adresinde doğrulayın:  curl -I https://siteniz/config.php  →  403/404;  /app/lib/core.php, /storage/, /db/schema.sql, /tools/ → 403/404;  / → forum açılır.
+
+Options -Indexes -MultiViews
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1) proje klasörleri ve gizli/kaynak dosyalar asla sunulmaz
+RewriteRule ^(app|db|deploy|docs|plugins|storage|tools|vendor|\.git)(/|$) - [F,L,NC]
+RewriteRule ^(config\.php|VERSION|README\.md|composer\.(json|lock)|\.env.*)$ - [F,L,NC]
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+RewriteRule \.(sql|log|bak|old|orig|swp|ini|sh|md|yml|yaml|lock|dist|conf|inc|tpl|twig)$ - [F,L,NC]
+
+# 2) her şey public/ klasörüne (varsa gerçek dosya, yoksa public/index.php)
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# kök dizindeki PHP dosyaları (config.php dahil) doğrudan çalıştırılamaz
+<FilesMatch "\.(?:php[0-9]?|phtml|phar|pht|phps)$">
+    Require all denied
+</FilesMatch>

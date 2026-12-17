@@ -1,0 +1,8 @@
+{
+  "slug": "eposta-etkilesim",
+  "name": "E-posta Etkileşim (kampanyalar)",
+  "version": "1.0.0",
+  "author": "YBS Yazılım",
+  "description": "Üyeleri foruma geri çeker: uzun süredir girmeyenlere yeni konulardan oluşan özet («seni özledik»), doğum günü, aylık özet, hoş geldin dizisi, yıl dönümü ve 1 yıl sonra otomatik durdurma (sunset). Hepsi yönetim panelinden düzenlenir; ana şalter KAPALI başlar, kuru çalıştırma ve acil durdurma vardır. Gönderim e-posta çekirdeğinin saatlik sınırına (varsayılan 150) ve engel listesine uyar; yanıt bildirimleri çekirdektedir.",
+  "requires": "1.0"
+}

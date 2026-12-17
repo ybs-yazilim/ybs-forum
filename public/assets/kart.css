@@ -1,0 +1,56 @@
+/* YBS Forum — üye kartı (hover). Davranış: kart.js · içerik: app/views/uye_kart.php */
+.mk{position:absolute;z-index:1300;width:min(430px,calc(100vw - 16px));opacity:0;transform:translateY(5px);transition:opacity .13s ease,transform .13s ease;pointer-events:none}
+.mk.down{transform:translateY(-5px)}
+.mk.in{opacity:1;transform:none;pointer-events:auto}
+.mk-card{position:relative;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(15,40,65,.24),0 2px 6px rgba(15,40,65,.12);font-size:13.5px;line-height:1.45}
+.mk-card:focus{outline:none}
+/* ok işareti: kartın alt (üstte açılırsa) ya da üst (altta açılırsa) kenarında, bağlantının ortasına bakar */
+.mk-card:before{content:'';position:absolute;left:var(--mk-ax,32px);width:13px;height:13px;transform:translateX(-50%) rotate(45deg);border:1px solid var(--line)}
+.mk.up .mk-card:before{bottom:-7.5px;border-top:0;border-left:0;background:var(--card)}
+.mk.down .mk-card:before{top:-7.5px;border-bottom:0;border-right:0;background:var(--c1)}
+
+.mk-head{position:relative;display:flex;align-items:flex-start;gap:14px;padding:13px 14px 11px;background:var(--c1);border-radius:8px 8px 0 0}
+.mk-av{position:relative;flex:none;display:block;width:96px;height:96px;border-radius:50%}
+.mk-av .av{width:96px;height:96px;font-size:40px;display:grid}
+.mk-av img.av{display:block}
+.mk-dot{position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:50%;background:var(--ok);border:3px solid var(--c1);box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.mk-main{flex:1;min-width:0;padding-right:30px}
+.mk-name{display:inline-block;max-width:100%;font-size:21px;font-weight:400;line-height:1.25;color:var(--c4);overflow-wrap:anywhere}
+.mk-name:hover{text-decoration:none;color:var(--c5)}
+.mk-banners{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0}
+.mk .mk-banners .ubn{display:inline-block;margin:0;padding:0 7px;font-size:11.5px;line-height:19px}
+.mk-line{margin-top:6px;font-size:13.5px;color:var(--text);overflow-wrap:anywhere}
+.mk-meta{margin:3px 0 0;font-size:13px}
+.mk-meta>div{display:flex;flex-wrap:wrap;gap:0 5px}
+.mk-meta dt{color:var(--muted)}.mk-meta dd{margin:0;color:var(--text)}
+.mk-now{color:var(--ok);font-weight:500}
+
+.mk-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:8px 14px;border-top:1px solid var(--line2);text-align:left}
+.mk-stats>div{min-width:0}.mk-stats>div:nth-child(2){text-align:center}.mk-stats>div:nth-child(3){text-align:right}
+.mk-stats dt{font-size:12.5px;color:var(--muted)}
+.mk-stats dd{margin:0;font-size:14.5px;color:var(--text)}
+.mk-note{margin:0;padding:10px 14px;border-top:1px solid var(--line2);color:var(--muted);font-size:13px}
+
+.mk-act{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 11px;border-top:1px solid var(--line2)}
+.mk .mk-btn{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:3px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px;color:var(--c4);font:inherit;font-size:12.5px;font-weight:500;line-height:1.3;cursor:pointer;text-decoration:none}
+.mk .mk-btn:hover,.mk .mk-btn:focus-visible{background:var(--c1);border-color:var(--c3);color:var(--c5);text-decoration:none}
+.mk .mk-btn.on{background:var(--c1);border-color:var(--c3);font-weight:600}
+.mk .mk-btn:disabled{opacity:.6;cursor:progress}
+
+/* dişli (moderatör araçları) */
+.mk-gear{position:absolute;top:8px;right:9px}
+.mk-gear>summary{display:inline-flex;align-items:center;gap:3px;height:27px;padding:0 7px;list-style:none;cursor:pointer;color:var(--c4);background:var(--card);border:1px solid var(--line);border-radius:4px}
+.mk-gear>summary::-webkit-details-marker{display:none}
+.mk-gear>summary:hover,.mk-gear[open]>summary,.mk-gear>summary:focus-visible{background:var(--c1);border-color:var(--c3);color:var(--c5)}
+.mk-car{font-size:10px;line-height:1}
+.mk-menu{position:absolute;right:0;top:100%;margin-top:4px;min-width:210px;padding:4px 0;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:2}
+.mk-menu a{display:block;padding:7px 14px;color:var(--text);font-size:13px;white-space:nowrap}
+.mk-menu a:hover,.mk-menu a:focus-visible{background:var(--c1);color:var(--c4);text-decoration:none}
+
+@media (max-width:520px){
+  .mk-head{gap:11px;padding:11px 11px 9px}
+  .mk-av,.mk-av .av{width:72px;height:72px;font-size:30px}
+  .mk-name{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.mk{transition:none;transform:none!important}}
+@media print{.mk{display:none!important}}

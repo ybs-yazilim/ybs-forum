@@ -1,0 +1,8 @@
+{
+  "slug": "ai-ozet",
+  "name": "Yapay Zekâ Konu Özeti",
+  "version": "1.0.0",
+  "author": "YBS Yazılım",
+  "description": "Uzun konuları Anthropic Claude ile kısa, madde madde özetler; özet konu sayfasının üstünde görünür (Google ve okuyucular için). Model, sınırlar, kimlerin özet çıkarabileceği ve günlük bütçe yönetim panelinden ayarlanır. Özetler önbelleğe alınır, sunucuyu yormaz.",
+  "requires": "1.0"
+}

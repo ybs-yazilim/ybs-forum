@@ -1,0 +1,59 @@
+/* YBS Forum — Üye temizliği (yönetim paneli). modal.css ön yüz değişkenlerini kullanır; yönetim kabuğu --a-* tanımlar → burada eşlenir (koyu temada --a-* değiştiği için kendiliğinden uyar). */
+body.adm{--card:var(--a-card);--card2:var(--a-bg);--text:var(--a-text);--muted:var(--a-muted);--line:var(--a-line);--line2:var(--a-line2);--c1:rgba(11,156,192,.13);--c2:rgba(11,156,192,.32);--c3:var(--a-primary);--c4:var(--a-primary-d);--accent:var(--a-warn);--accent-d:var(--a-warn);--radius:var(--a-radius);--shadow:var(--a-shadow);--primary:var(--a-primary);--err:var(--a-err);--ok:var(--a-ok)}
+.adm .prefix.blue{background:#d9e8fb;color:#1a4fa5}
+:root[data-theme=dark] .adm .prefix{background:#243649;color:#c8d6e4}
+:root[data-theme=dark] .adm .prefix.green{background:#14391f;color:#8fe0a8}:root[data-theme=dark] .adm .prefix.red{background:#4a1d1d;color:#ffb4ab}:root[data-theme=dark] .adm .prefix.orange{background:#4a3414;color:#ffd08a}:root[data-theme=dark] .adm .prefix.blue{background:#16304f;color:#a9c8f5}
+
+/* süzgeç */
+.ucl-filter{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.ucl-filter label{margin:0;font-size:12.5px;color:var(--a-muted);font-weight:500;min-width:130px}
+.ucl-filter label input,.ucl-filter label select{margin-top:4px}
+.ucl-filter input[type=number]{max-width:130px}
+.ucl-rescan{margin-top:10px;display:flex;gap:10px;align-items:center}
+
+/* tablo */
+.adm .ucl-card{overflow:visible}
+.ucl-wrap{overflow-x:auto}
+.ucl-t th a{color:inherit}.ucl-t th a.ucl-sorted{color:var(--a-primary-d)}
+.adm table.ucl-t th,.adm table.ucl-t td{padding:9px 10px;vertical-align:top}
+.adm table.ucl-t th.ucl-cb,.adm table.ucl-t td.ucl-cb{width:30px;padding-left:12px;padding-right:2px;text-align:center}.ucl-cb input{width:17px;height:17px}
+.ucl-t td:nth-child(2){max-width:190px;overflow-wrap:anywhere}
+.ucl-mail{overflow-wrap:anywhere;min-width:150px;max-width:220px}
+.ucl-tags{min-width:190px;max-width:380px}.ucl-tags .prefix{margin:0 4px 4px 0}
+.ucl-acts{white-space:nowrap}
+.ucl-prot td{opacity:.72}
+.ucl-ext{font-size:12px;margin-left:3px}
+.ucl-score{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:2px 8px;font-weight:700;color:#fff;background:#6b7b8a}
+.ucl-score.s2{background:var(--a-warn)}.ucl-score.s3{background:var(--a-err)}
+tr.ucl-shared td{background:rgba(240,140,0,.09)}
+
+/* satır işlemleri menüsü (konum JS ile hesaplanır; fixed → tablo kaydırma kutusu tarafından kesilmez) */
+.ucl-menu{display:inline-block}
+.ucl-menu>summary{list-style:none;cursor:pointer}.ucl-menu>summary::-webkit-details-marker{display:none}
+.ucl-pop{position:fixed;z-index:1100;min-width:230px;background:var(--a-card);border:1px solid var(--a-line);border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:6px 0}
+.ucl-it{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 16px;font:inherit;font-size:13.5px;color:var(--a-text);cursor:pointer;text-decoration:none}
+.ucl-it:hover,.ucl-it:focus-visible{background:var(--a-bg);color:var(--a-primary-d);text-decoration:none;outline:0}
+.ucl-it.danger{color:var(--a-err)}
+
+/* toplu işlem çubuğu */
+.ucl-bar{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;margin:8px 0 6px;background:var(--a-card);border:1px solid var(--a-line);border-radius:var(--a-radius);box-shadow:0 -4px 18px rgba(16,34,53,.12)}
+.ucl-bar .ucl-sel{font-weight:500}.ucl-bar .row{margin-left:auto}
+.ucl-bar .ucl-scope{margin:0}
+.ucl-bar .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* onay penceresi */
+.ucl-dlg .mdl-b{max-height:min(72vh,720px)}
+.ucl-sample{margin:6px 0 10px}.ucl-sample td{padding:5px 8px}
+.ucl-skip{margin:6px 0 0 18px;padding:0}.ucl-skip li{margin:2px 0}
+.ucl-warn{border-style:solid;border-color:var(--a-err);color:var(--a-text);background:rgba(211,47,47,.08)}
+.ucl-bad{border-color:var(--a-err);color:var(--a-err)}
+.ucl-eff{margin:10px 0 4px}.ucl-eff td:not(:first-child),.ucl-eff th:not(:first-child){text-align:center}
+.ucl-ips .ucl-shared td{background:rgba(240,140,0,.12)}
+.ucl-ips .mdl-ip{font-size:12.5px;overflow-wrap:anywhere}.ucl-ips td{vertical-align:top}
+.ucl-ack{margin-top:12px}
+.mdl-ovl{z-index:1250}
+.ucl-result .ucl-skip{max-height:240px;overflow:auto}
+.ucl-manual code{margin:2px 4px 2px 0;display:inline-block}
+.ucl-uyeacts{display:flex;flex-wrap:wrap;gap:10px}
+.ucl-uyeacts .btn[disabled]{opacity:.45;cursor:not-allowed}
+@media (max-width:700px){.ucl-bar .row{margin-left:0}.ucl-mail{max-width:160px}}

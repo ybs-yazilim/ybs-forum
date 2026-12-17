@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "code": "en", "name": "English", "native": "English", "dir": "ltr", "html": "en", "og": "en_GB", "plural": "one_other",
+    "date": "d/m/Y", "datetime": "d/m/Y H:i", "time": "H:i", "dec": ".", "thou": ",", "version": "1.0", "author": "YBS"
+  },
+  "strings": {
+    "Az önce": "Just now",
+    "{n} dk önce": "{n} min ago",
+    "Bugün, {t}": "Today, {t}",
+    "Dün, {t}": "Yesterday, {t}",
+    "Tema": "Theme",
+    "Dil": "Language"
+  }
+}
